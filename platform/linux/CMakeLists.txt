@@ -1,0 +1,10 @@
+add_library(calorie_platform_linux STATIC
+    CameraV4L2.cpp # naming convention, but we will be using Video4Linux2, V4L2, a linux-only kernel API, basically just a way to get frames on linux
+)
+
+target_link_libraries(calorie_platform_linux
+    PRIVATE # use private here instead of public, so CameraV4L2.cpp can include calorie/... headers, platform layer shouldn't expose core as part of its API
+        calorie_core
+) # allow CameraV4L2.cpp/h to find calorie core headers
+
+target_compile_features(calorie_platform_linux PRIVATE cxx_std_20) # set standard at target

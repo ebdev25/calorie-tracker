@@ -1,0 +1,16 @@
+# Build
+build/
+cmake-build-*/
+
+# Compiled
+*.o
+*.a
+*.so
+*.exe
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
