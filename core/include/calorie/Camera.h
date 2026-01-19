@@ -1,6 +1,6 @@
 // Camera.h
 #pragma once
-#include "Image.h"
+#include <calorie/Image.h>
 #include <optional>
 
 // what does a camera need? a way to open and close, a way to get frames, a way to know its usable
@@ -20,7 +20,6 @@ class Camera {
         virtual void close() = 0; // pure virtual close camera method ---> or just keep return type as void since might not matter at pure virtual level?
         virtual std::optional<Image> capture() = 0; // pure virtual get frame method, optional wrap here communicates that there may or may NOT be a valid Image returned
         virtual bool is_open() const = 0; // pure virtual if camera open check, const at end here means the function doesn't modify the state of the object
-        virtual bool is_available() const = 0; // pure virtual if camera exists check, same const reason as above
 };
 // Extra things I'm not sure I should add in a pure virtual/abstract Camera interface/class -
 // fields for the camera itself, like, FOV, x and y position of camera, frame rate, focus, etc

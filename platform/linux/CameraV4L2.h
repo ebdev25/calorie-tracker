@@ -7,13 +7,11 @@
 
 class LinuxCamera : public Camera {
     public:
-        LinuxCamera() : isOpen(false), isAvailable(true) {} // constructor initializes member variables, doesn't declare them
+        LinuxCamera() : isOpen(false) {} // constructor initializes member variables, doesn't declare them
         void open() override;
         void close() override;
         std::optional<Image> capture() override;
         bool is_open() const override;
-        bool is_available() const override;
     private: // still need to be declared here
         bool isOpen;
-        bool isAvailable;
 };

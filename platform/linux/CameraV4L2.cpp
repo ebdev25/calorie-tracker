@@ -4,12 +4,10 @@
 #include "CameraV4L2.h"
 
 void LinuxCamera::open() {
-    if (!is_available()) return;
     isOpen = true;
 }
 
 void LinuxCamera::close() {
-    if (!is_available()) return;
     isOpen = false;
 }
 
@@ -24,10 +22,5 @@ std::optional<Image> LinuxCamera::capture() {
 }
 
 bool LinuxCamera::is_open() const {
-    if (!is_available()) return false;
     return isOpen;
-}
-
-bool LinuxCamera::is_available() const {
-    return isAvailable;
 }
