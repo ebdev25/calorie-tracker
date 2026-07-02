@@ -1,8 +1,10 @@
+# core cmake
 add_library(calorie_core STATIC # static correct choice here since calorie core is a pure logic and engine layer
-    src/BarcodeScanner.cpp # static means that the generated object files will be bundled together into the final binary
-    src/ImagePreprocess.cpp
+    src/ImagePreprocess.cpp # static means that the generated object files will be bundled together into the final binary
     src/FoodLookup.cpp
     src/NutritionModel.cpp
+    src/BarcodeNormalization.cpp
+    src/BarcodeValidation.cpp
 )
 
 target_include_directories(calorie_core # where should the compiler look for headers, tells cmake to add directories to compiler's -I include path

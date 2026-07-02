@@ -7,10 +7,10 @@
 #include <cassert>
 
 OpenCVCamera::OpenCVCamera()
-    : cam(new cv::VideoCapture()) {}
+    : cam(std::make_unique<cv::VideoCapture>()) {}
 
 OpenCVCamera::~OpenCVCamera() {
-    delete cam;
+    close();
 }
 
 void OpenCVCamera::open() {

@@ -4,6 +4,10 @@ add_subdirectory(linux)
 
 add_library(calorie_platform
     CameraFactory.cpp
+    BarcodeScannerFactory.cpp
+
+    common/BarcodeConfidenceFilter.cpp
+    common/BarcodePipeline.cpp
 )
 
 target_link_libraries(calorie_platform

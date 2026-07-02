@@ -2,6 +2,7 @@
 #pragma once
 #include <calorie/Camera.h>
 #include <calorie/Image.h>
+#include <memory>
 #include <optional>
 
 namespace cv {
@@ -17,5 +18,5 @@ class OpenCVCamera : public Camera {
         std::optional<Image> capture() override;
         bool is_open() const override;
     private:
-        cv::VideoCapture* cam;
+        std::unique_ptr<cv::VideoCapture> cam;
 };
